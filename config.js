@@ -6,7 +6,7 @@
 window.WEDDING_CONFIG = {
   // 1. Paste the Web App URL you get after deploying the Apps Script (it ends in /exec).
   //    While this still says PASTE_..., the RSVP form runs in preview mode and saves nothing.
-  appsScriptUrl: 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbx9jStVe8oyPxrN2QN9Gy4rx2FWaQPekICdXPEOPAY6p31DbAWh5wzqCRFZYeUJemqt/exec',
 
   // 2. The wedding start time. 8:00 PM Bahrain time = 17:00 UTC. Leave as it is.
   weddingStartUTC: '2026-12-12T17:00:00Z',
