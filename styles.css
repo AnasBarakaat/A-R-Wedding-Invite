@@ -89,7 +89,7 @@ h1, h2, h3 { font-family: var(--script); font-weight: 400; letter-spacing: 0; te
 .sky-lede { max-width: 30ch; margin: 22px 0 0; color: #E4E6D5; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; }
 .sky-controls { display: flex; flex-direction: column; gap: 12px; margin-top: 34px; }
 .sky-pick { display: flex; gap: 10px; }
-.pick { min-height: 48px; padding: 0 26px; border: 1.5px solid var(--paper); border-radius: 2px; background: transparent; color: var(--paper); font: 500 17px var(--serif); cursor: pointer; }
+.pick { min-height: 48px; padding: 0 26px; border: 1.5px solid var(--paper); border-radius: 45px; background: transparent; color: var(--paper); font: 500 17px var(--serif); cursor: pointer; }
 .pick.is-on { background: var(--paper); color: var(--sky); }
 .sky-caption { margin: 0; color: #E4E6D5; font-family: var(--script); font-size: 38px; line-height: 1.1; }
 .sky-progress { display: flex; align-items: center; gap: 18px; margin: 0; color: #E4E6D5; font-size: 16px; }
