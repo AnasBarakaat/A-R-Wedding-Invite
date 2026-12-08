@@ -471,7 +471,7 @@
       var q = document.createElement('span'); q.textContent = item.q;
       var pm = document.createElement('span'); pm.className = 'pm'; pm.setAttribute('aria-hidden', 'true');
       s.appendChild(q); s.appendChild(pm);
-      var p = document.createElement('p'); p.textContent = item.a;
+      var p = document.createElement('p'); p.innerHTML = item.a;
       d.appendChild(s); d.appendChild(p);
       list.appendChild(d);
     });
