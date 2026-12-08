@@ -93,10 +93,12 @@
         <svg width="12" height="16" viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1v17M1 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
     </div>
 
+    <!-- paper around the window: these four panels follow the window as it zooms, so the garden only shows through the glass -->
+    <div class="win-paper" aria-hidden="true"></div><div class="win-paper" aria-hidden="true"></div><div class="win-paper" aria-hidden="true"></div><div class="win-paper" aria-hidden="true"></div>
     <div class="scene-wrap">
       <div class="scene" id="scene">
         <img class="scene-img" src="assets/img/window-cats.webp" width="1002" height="1178"
-             alt="An arched garden window with two cats on the sill, pawing at the countdown tiles">
+             alt="An arched window looking out on the garden, with two cats on the sill pawing at the countdown tiles">
         <!-- the countdown sits on the four dark tiles of the painting (coordinates match the image) -->
         <svg class="scene-numbers" viewBox="0 0 1002 1178" aria-hidden="true">
           <text class="digit" x="179.5" y="1030" id="cdDays">00</text>

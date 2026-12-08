@@ -275,6 +275,30 @@
     win.classList.add('zoom');
     winFades = Array.prototype.slice.call(win.querySelectorAll('.win-copy > *'));
   }
+  /* zoom into the middle cell of the left pane until it fills the screen */
+  var CELL = { x: 0.3403, y: 0.5942, w: 150 / 1002, h: 215 / 1178 };
+  var winSticky = win.querySelector('.win-sticky'), papers = Array.prototype.slice.call(win.querySelectorAll('.win-paper'));
+  var zoomMax = 20;
+  function measureZoom() {
+    if (!win.classList.contains('zoom')) return;
+    var prev = scene.style.transform;
+    scene.style.transform = 'none';
+    var sr = scene.getBoundingClientRect(), wr = winSticky.getBoundingClientRect();
+    scene.style.transform = prev;
+    var ox = sr.left - wr.left + CELL.x * sr.width, oy = sr.top - wr.top + CELL.y * sr.height;
+    var cw = CELL.w * sr.width, ch = CELL.h * sr.height;
+    zoomMax = 1.12 * Math.max(2 * ox / cw, 2 * (wr.width - ox) / cw, 2 * oy / ch, 2 * (wr.height - oy) / ch, 2);
+  }
+  function placePaper() {
+    var sr = scene.getBoundingClientRect(), wr = winSticky.getBoundingClientRect();
+    var L = sr.left - wr.left + 1, T = sr.top - wr.top + 1, Rr = sr.right - wr.left - 1, B = sr.bottom - wr.top - 1;
+    var W = wr.width, H = wr.height;
+    function set(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = Math.max(0, w) + 'px'; el.style.height = Math.max(0, h) + 'px'; }
+    set(papers[0], 0, 0, W, T);                    // above the window
+    set(papers[1], 0, B, W, H - B);                // below
+    set(papers[2], 0, T - 1, L, B - T + 2);        // left
+    set(papers[3], Rr, T - 1, W - Rr, B - T + 2);  // right
+  }
   function winFrame() {
     if (!win.classList.contains('zoom')) return;
     var r = win.getBoundingClientRect();
@@ -283,11 +307,17 @@
     var p = clamp(-r.top / total, 0, 1);
     var fade = clamp((p - 0.1) / 0.28, 0, 1);
     var z = clamp((p - 0.18) / 0.82, 0, 1);
-    var scale = 1 + z * z * z * 9;
+    var scale = 1 + z * z * z * (zoomMax - 1);
     scene.style.transform = 'scale(' + scale.toFixed(3) + ')';
     winFades.forEach(function (n) { n.style.opacity = (1 - fade).toFixed(3); });
-    var dark = scale > 1.6;
+    placePaper();
+    var dark = scale > 3;
     if (dark !== winDark) { winDark = dark; navTone(); }
+  }
+  if (win.classList.contains('zoom')) {
+    measureZoom();
+    winFrame();
+    window.addEventListener('resize', function () { measureZoom(); winFrame(); });
   }
 
   /* =========================================================
@@ -344,20 +374,6 @@
     agY = agY === null ? want : agY + (want - agY) * 0.2;
     agWrap.style.transform = 'translate3d(0,' + agY.toFixed(1) + 'px,0)';
   }
-
-  /* the fixed garden: hidden above the window, fades in through the glass, then stays (later sections cover it) */
-  var gardenQueued = false;
-  function gardenFrame() {
-    gardenQueued = false;
-    if (!root.classList.contains('fx')) return;
-    var r = win.getBoundingClientRect(), total = r.height - window.innerHeight;
-    var p = total > 0 ? clamp(-r.top / total, 0, 1) : (r.bottom <= 0 ? 1 : 0);
-    gardenLayer.style.opacity = clamp((p - 0.55) / 0.33, 0, 1).toFixed(3);
-  }
-  function queueGarden() { if (!gardenQueued) { gardenQueued = true; requestAnimationFrame(gardenFrame); } }
-  window.addEventListener('scroll', queueGarden, { passive: true });
-  window.addEventListener('resize', queueGarden);
-  gardenFrame();
 
   /* one animation loop for the two scroll scenes, running only while one is on screen */
   var onScreen = { win: false, ag: false }, looping = false;

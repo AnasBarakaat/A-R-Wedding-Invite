@@ -136,19 +136,26 @@ h1, h2, h3 { font-family: var(--script); font-weight: 400; letter-spacing: 0; te
 .js .win.zoom { height: 240svh; }
 .js .win.zoom .win-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .win-sticky { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 40px; padding: 0 var(--pad); background: var(--paper) url(assets/img/paper.jpg) center / cover; }
-.win-copy { color: var(--olive); will-change: opacity; }
+.win-copy { position: relative; z-index: 2; color: var(--olive); }
 .win-venue { margin: 16px 0 0; font-size: clamp(24px, 2.6vw, 38px); font-weight: 300; line-height: 1.3; }
 .win-hand { margin: 22px 0 0; font-size: clamp(44px, 4vw, 60px); transform: rotate(-3deg); transform-origin: left center; }
 .win-cue { display: flex; align-items: center; gap: 10px; margin: 36px 0 0; font-size: 15px; }
 .scene-wrap { height: min(88svh, 860px); display: flex; align-items: center; justify-content: center; }
-.scene { position: relative; width: 100%; max-width: min(calc(88svh * 0.8506), 730px); aspect-ratio: 1002 / 1178; transform-origin: 26% 46%; will-change: transform; }
+.scene { position: relative; width: 100%; max-width: min(calc(88svh * 0.8506), 730px); aspect-ratio: 1002 / 1178; transform-origin: 34% 59.4%; will-change: transform; }
+/* without the zoom (reduced motion, no JavaScript) the garden is simply painted behind the glass */
+html:not(.fx) .scene { background: #5E7A2E url(assets/img/garden.jpg) center 70% / cover; }
+.win-paper { display: none; position: absolute; z-index: 1; background: var(--paper); pointer-events: none; }
+.fx .win-paper { display: block; }
+.fx .win, .fx .win.paper, .fx .win-sticky { background: none; }
+.scene-wrap { position: relative; z-index: 1; }
+.win-copy > * { position: relative; z-index: 2; }
 .scene-img, .scene-numbers { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .scene-numbers { overflow: visible; }
 .scene .digit { font-family: var(--serif); font-weight: 300; font-size: 96px; fill: var(--paper); text-anchor: middle; }
 .scene .sill-labels text { font-family: var(--serif); font-weight: 500; font-size: 30px; letter-spacing: 3px; fill: var(--paper); text-anchor: middle; }
 
-/* the garden: one fixed layer that fades in at the end of the window zoom and stays behind the agenda */
-.garden-layer { display: none; position: fixed; inset: 0; z-index: 2; background: #5E7A2E url(assets/img/garden.jpg) center 70% / cover; opacity: 0; pointer-events: none; }
+/* the garden: one fixed layer behind the page. It shows through the window glass and behind the agenda */
+.garden-layer { display: none; position: fixed; inset: 0; z-index: 0; background: #5E7A2E url(assets/img/garden.jpg) center 70% / cover; pointer-events: none; }
 .fx .garden-layer { display: block; }
 .sky, .names, .win { position: relative; z-index: 1; }
 .agenda, .rsvp, .faq, .foot { position: relative; z-index: 3; }
