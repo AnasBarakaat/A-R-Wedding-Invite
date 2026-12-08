@@ -269,10 +269,11 @@
      5 · Through the window (scroll zoom)
      ========================================================= */
   var win = $('window'), scene = $('scene'), winDark = false, navTone = function () {};
-  var winFades = [], glassFade = scene ? scene.querySelector('.glass-fade') : null;
+  var winFades = [], gardenLayer = $('gardenLayer');
   if (win && scene && !reduce) {
+    root.classList.add('fx');
     win.classList.add('zoom');
-    winFades = Array.prototype.slice.call(win.querySelectorAll('.win-copy > *')).concat([scene.querySelector('.fadeable')]);
+    winFades = Array.prototype.slice.call(win.querySelectorAll('.win-copy > *'));
   }
   function winFrame() {
     if (!win.classList.contains('zoom')) return;
@@ -282,11 +283,10 @@
     var p = clamp(-r.top / total, 0, 1);
     var fade = clamp((p - 0.1) / 0.28, 0, 1);
     var z = clamp((p - 0.18) / 0.82, 0, 1);
-    var scale = 1 + z * z * z * 9, glass = clamp((p - 0.6) / 0.32, 0, 1);
+    var scale = 1 + z * z * z * 9;
     scene.style.transform = 'scale(' + scale.toFixed(3) + ')';
     winFades.forEach(function (n) { n.style.opacity = (1 - fade).toFixed(3); });
-    glassFade.setAttribute('opacity', glass.toFixed(3));
-    var dark = scale > 1.6 && glass < 0.5;
+    var dark = scale > 1.6;
     if (dark !== winDark) { winDark = dark; navTone(); }
   }
 
@@ -344,6 +344,20 @@
     agY = agY === null ? want : agY + (want - agY) * 0.2;
     agWrap.style.transform = 'translate3d(0,' + agY.toFixed(1) + 'px,0)';
   }
+
+  /* the fixed garden: hidden above the window, fades in through the glass, then stays (later sections cover it) */
+  var gardenQueued = false;
+  function gardenFrame() {
+    gardenQueued = false;
+    if (!root.classList.contains('fx')) return;
+    var r = win.getBoundingClientRect(), total = r.height - window.innerHeight;
+    var p = total > 0 ? clamp(-r.top / total, 0, 1) : (r.bottom <= 0 ? 1 : 0);
+    gardenLayer.style.opacity = clamp((p - 0.55) / 0.33, 0, 1).toFixed(3);
+  }
+  function queueGarden() { if (!gardenQueued) { gardenQueued = true; requestAnimationFrame(gardenFrame); } }
+  window.addEventListener('scroll', queueGarden, { passive: true });
+  window.addEventListener('resize', queueGarden);
+  gardenFrame();
 
   /* one animation loop for the two scroll scenes, running only while one is on screen */
   var onScreen = { win: false, ag: false }, looping = false;
@@ -457,7 +471,7 @@
       var q = document.createElement('span'); q.textContent = item.q;
       var pm = document.createElement('span'); pm.className = 'pm'; pm.setAttribute('aria-hidden', 'true');
       s.appendChild(q); s.appendChild(pm);
-      var p = document.createElement('p'); p.innerHTML = item.a;
+      var p = document.createElement('p'); p.textContent = item.a;
       d.appendChild(s); d.appendChild(p);
       list.appendChild(d);
     });
