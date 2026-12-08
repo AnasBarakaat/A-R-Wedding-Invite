@@ -63,8 +63,15 @@
       path: [0, 1, 2, 3, 0, 4, 5, 6, 7, 8, 9, 10] }
   };
   var LEDE = coarse
-    ? 'Swipe across the stars to draw the sign. Start at the one that’s blinking.'
-    : 'Click and drag across the stars to draw the sign. Start at the one that’s blinking.';
+    ? 'Swipe across the stars to draw the sign.\nStart at the one that’s blinking.'
+    : 'Click and drag across the stars to draw the sign.\nStart at the one that’s blinking.';
+  function setLede(text) {   // \n becomes a line break
+    ledeEl.textContent = '';
+    text.split('\n').forEach(function (part, i) {
+      if (i) ledeEl.appendChild(document.createElement('br'));
+      ledeEl.appendChild(document.createTextNode(part));
+    });
+  }
 
   var skyEl = $('sky'), box = $('skyBox'), gGhost = $('ghosts'), gLines = $('lines'), rubber = $('rubber'),
       gStars = $('cstars'), btnWrap = $('starButtons'), countEl = $('skyCount'), titleEl = $('sky-title'),
@@ -151,7 +158,7 @@
     sky.step = 0; sky.done = false; sky.drawing = false;
     skyEl.classList.remove('is-done');
     titleEl.textContent = 'First, a small task.';
-    ledeEl.textContent = LEDE;
+    setLede(LEDE);
     nameEl.textContent = '';
     nextLink.hidden = true;
     rubber.classList.remove('on');
@@ -216,7 +223,7 @@
   });
   $('skyReset').addEventListener('click', resetSky);
   if (C.signCaption) { var cap = $('signCaption'); cap.textContent = C.signCaption; cap.hidden = false; }
-  ledeEl.textContent = LEDE;
+  setLede(LEDE);
   buildSky();
 
   /* scroll lock until the sign is drawn (never for returning guests, deep links or screens too short to fit it) */

@@ -1,4 +1,4 @@
-!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -159,10 +159,11 @@
     <div class="rsvp-copy">
       <p class="label">RSVP</p>
       <h2 id="rsvp-title">Will you be there?</h2>
-      <p class="rsvp-lede">Tell us your name and email. We’ll email you a pass with a QR code, which is your way in on the night.</p>
+      <p class="rsvp-lede">Leave us your name and email to RSVP, and we’ll send your very own QR pass straight to your inbox.</p>
       <p class="rsvp-deadline" id="rsvpDeadline" hidden></p>
     </div>
 
+   <div class="rsvp-side">
     <div class="rsvp-card paper">
       <form id="rsvpForm" novalidate>
         <div class="field">
@@ -188,18 +189,19 @@
         <p class="hand">see you on the dance floor</p>
         <button type="button" class="btn-quiet" id="rsvpAgain">RSVP for someone else</button>
       </div>
+    </div>
 
-      <!-- calendar buttons: logos only. To use the official logos, replace assets/img/cal-apple.svg and cal-google.svg (same names) -->
-      <div class="cal-row" role="group" aria-labelledby="calLabel">
-        <p class="cal-label" id="calLabel">Add it to your calendar</p>
-        <div class="cal-logos">
-          <a class="cal-logo" id="calIcs" href="assets/anas-reem-wedding.ics" download="anas-reem-wedding.ics" aria-label="Add to Apple Calendar" title="Apple Calendar">
-            <img src="assets/img/cal-apple.svg" alt="" width="30" height="30"></a>
-          <a class="cal-logo" id="calGoogle" href="#" target="_blank" rel="noopener" aria-label="Add to Google Calendar" title="Google Calendar">
-            <img src="assets/img/cal-google.svg" alt="" width="30" height="30"></a>
-        </div>
+    <!-- calendar buttons, under the RSVP box -->
+    <div class="cal-row" role="group" aria-labelledby="calLabel">
+      <p class="cal-label" id="calLabel">Don’t forget to add our big day to your calendar! ♡</p>
+      <div class="cal-logos">
+        <a class="cal-logo" id="calIcs" href="assets/anas-reem-wedding.ics" download="anas-reem-wedding.ics" aria-label="Add to Apple Calendar, Outlook or another calendar app" title="Apple Calendar, Outlook and others">
+          <img src="assets/img/cal-calendar.png" alt="" width="26" height="26"></a>
+        <a class="cal-logo" id="calGoogle" href="#" target="_blank" rel="noopener" aria-label="Add to Google Calendar" title="Google Calendar">
+          <img src="assets/img/cal-google.png" alt="" width="24" height="24"></a>
       </div>
     </div>
+   </div>
   </div>
 </section>
 
