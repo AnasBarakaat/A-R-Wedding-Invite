@@ -33,7 +33,10 @@ h1, h2, h3 { font-family: var(--script); font-weight: 400; letter-spacing: 0; te
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-.paper { background: var(--paper) url(assets/img/paper.jpg) center / cover; }
+.paper { background: url(assets/img/paper-grain.webp) center top / 800px 800px, var(--paper); }
+/* the monogram page's grain ends exactly on a tile edge at its bottom, and the window page's grain starts on one at its top,
+   so the speckles run straight on from one page into the next */
+.names.paper { background-position: center bottom; }
 .label { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
 .hand { font-family: var(--script); font-weight: 400; font-size: 48px; line-height: 1.1; letter-spacing: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -103,11 +106,12 @@ h1, h2, h3 { font-family: var(--script); font-weight: 400; letter-spacing: 0; te
 #rubber { stroke: var(--yellow); stroke-width: 0.45; stroke-linecap: round; stroke-dasharray: 1 1.1; opacity: 0; }
 #rubber.on { opacity: 0.9; }
 
-.cstar .core { fill: var(--yellow); transform-box: fill-box; transform-origin: center; animation: blink 1.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+/* stars still waiting their turn: quiet and still. Only the next star is yellow and blinking; joined stars glow softly */
+.cstar .core { fill: rgba(247, 242, 236, 0.6); transform-box: fill-box; transform-origin: center; transform: scale(.78); transition: fill .35s ease, transform .35s ease; }
 .cstar .ring { fill: none; stroke: var(--yellow); stroke-width: 0.4; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.cstar.is-next .core { animation-duration: 0.9s; }
+.cstar.is-next .core { fill: var(--yellow); transform: scale(1); animation: blink 0.9s ease-in-out infinite; }
 .cstar.is-next .ring { animation: ring 1.6s ease-out infinite; }
-.cstar.is-done .core { fill: #F4EBB0; animation: none; filter: drop-shadow(0 0 1.6px rgba(244, 235, 176, 0.95)); }
+.cstar.is-done .core { fill: #F4EBB0; transform: scale(1); animation: none; filter: drop-shadow(0 0 1.6px rgba(244, 235, 176, 0.95)); }
 @keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7) rotate(45deg); } }
 @keyframes ring { 0% { opacity: .9; transform: scale(.5); } 100% { opacity: 0; transform: scale(2.6); } }
 .sky.is-done .cstar .core { animation: done-pulse 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
@@ -134,16 +138,19 @@ h1, h2, h3 { font-family: var(--script); font-weight: 400; letter-spacing: 0; te
    ========================================================= */
 .win { position: relative; background: var(--paper); }
 .js .win.zoom { height: 240svh; }
-.js .win.zoom .win-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.win-sticky { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 40px; padding: 0 var(--pad); background: var(--paper) url(assets/img/paper.jpg) center / cover; }
+/* the window page fills the screen even when a phone's toolbar hides (lvh), with its content kept in the always-visible part (svh) */
+.js .win.zoom .win-sticky { position: sticky; top: 0; height: 100svh; height: 100lvh; overflow: hidden; padding-bottom: calc(100lvh - 100svh); }
+.win-sticky { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 40px; padding: 0 var(--pad); background: var(--paper); }
 .win-copy { position: relative; z-index: 2; color: var(--olive); }
 .win-venue { margin: 16px 0 0; font-size: clamp(24px, 2.6vw, 38px); font-weight: 300; line-height: 1.3; }
 .win-hand { margin: 22px 0 0; font-size: clamp(44px, 4vw, 60px); transform: rotate(-3deg); transform-origin: left center; }
 .win-cue { display: flex; align-items: center; gap: 10px; margin: 36px 0 0; font-size: 15px; }
 .scene-wrap { height: min(88svh, 860px); display: flex; align-items: center; justify-content: center; }
-.scene { position: relative; width: 100%; max-width: min(calc(88svh * 0.8506), 730px); aspect-ratio: 1002 / 1178; transform-origin: 34% 59.4%; will-change: transform; }
+.scene { position: relative; width: 100%; max-width: min(calc(88svh * 0.824), 730px); aspect-ratio: 1002 / 1216; transform-origin: 34.2% 57.4%; will-change: transform; }
 /* without the zoom (reduced motion, no JavaScript) the garden is simply painted behind the glass */
 html:not(.fx) .scene { background: #5E7A2E url(assets/img/garden.jpg) center 70% / cover; }
+.win-grain { position: absolute; inset: 0; z-index: 1; background: url(assets/img/paper-grain.webp) center top / 800px 800px; pointer-events: none; }
+.fx .win-grain { will-change: opacity; }
 .win-paper { display: none; position: absolute; z-index: 1; background: var(--paper); pointer-events: none; }
 .fx .win-paper { display: block; }
 .fx .win, .fx .win.paper, .fx .win-sticky { background: none; }
@@ -213,7 +220,13 @@ html:not(.fx) .scene { background: #5E7A2E url(assets/img/garden.jpg) center 70%
 .rsvp h2 { margin: 12px 0 0; font-size: clamp(76px, 9.4vw, 150px); line-height: 1; }
 .rsvp-lede { max-width: 34ch; margin: 22px 0 0; font-size: clamp(18px, 1.5vw, 21px); }
 .rsvp-deadline { margin: 16px 0 0; font-weight: 500; }
-.cal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 30px; }
+.cal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(44, 49, 25, 0.18); }
+.cal-label { margin: 0; color: #4A4D33; font-size: 15px; font-weight: 500; }
+.cal-logos { display: flex; gap: 12px; }
+.cal-logo { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid rgba(44, 49, 25, 0.16); border-radius: 50%; background: #fff; box-shadow: 0 8px 16px -12px rgba(30, 32, 22, 0.7); transition: transform .2s ease, box-shadow .2s ease; }
+.cal-logo img { display: block; width: 30px; height: 30px; object-fit: contain; }
+.cal-logo:hover { transform: translateY(-2px); box-shadow: 0 12px 20px -12px rgba(30, 32, 22, 0.8); }
+.cal-logo:focus-visible { outline: 2px solid var(--night); outline-offset: 3px; }
 .rsvp-card { padding: clamp(28px, 4vw, 48px); border-radius: 45px; box-shadow: 0 30px 50px -36px rgba(30, 32, 22, 0.75); }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 26px; }
 .field label { font-size: 15px; font-weight: 500; }
@@ -257,7 +270,7 @@ html:not(.fx) .scene { background: #5E7A2E url(assets/img/garden.jpg) center 70%
    PHONES AND SMALL TABLETS
    ========================================================= */
 @media (max-width: 860px) {
-  .sky-inner { grid-template-columns: 1fr; align-content: start; gap: 12px; padding: 76px 20px 86px; }
+  .sky-inner { grid-template-columns: 1fr; align-content: start; gap: 12px; padding: 90px 20px 86px; }
   .sky-copy { display: contents; }
   .sky-title { order: 1; font-size: clamp(56px, 16vw, 84px); }
   .sky-lede { order: 2; margin: 0; max-width: 34ch; font-size: 17px; }
@@ -271,7 +284,8 @@ html:not(.fx) .scene { background: #5E7A2E url(assets/img/garden.jpg) center 70%
   .win-copy { display: contents; }
   .win-copy .label { order: 1; }
   .scene-wrap { order: 2; height: 100%; max-height: 58svh; width: 100%; }
-  .scene { max-width: calc(56svh * 0.8506); }
+  .scene { max-width: calc(56svh * 0.824); }
+  .js .win.zoom .win-sticky { padding-bottom: calc(100lvh - 100svh + 30px); }
   .win-venue { order: 3; margin: 0; font-size: 21px; }
   .win-hand { order: 4; margin: 0; font-size: 40px; transform: rotate(-2deg); transform-origin: center; }
   .win-cue { order: 5; margin: 4px 0 0; font-size: 14px; }

@@ -276,8 +276,9 @@
     winFades = Array.prototype.slice.call(win.querySelectorAll('.win-copy > *'));
   }
   /* zoom into the middle cell of the left pane until it fills the screen */
-  var CELL = { x: 0.3403, y: 0.5942, w: 150 / 1002, h: 215 / 1178 };
+  var CELL = { x: 342.5 / 1002, y: 698 / 1216, w: 151 / 1002, h: 216 / 1216 };   // the glass pane the zoom flies into
   var winSticky = win.querySelector('.win-sticky'), papers = Array.prototype.slice.call(win.querySelectorAll('.win-paper'));
+  var winGrain = win.querySelector('.win-grain');
   var zoomMax = 20;
   function measureZoom() {
     if (!win.classList.contains('zoom')) return;
@@ -302,7 +303,7 @@
   function winFrame() {
     if (!win.classList.contains('zoom')) return;
     var r = win.getBoundingClientRect();
-    var total = r.height - window.innerHeight;
+    var total = r.height - winSticky.offsetHeight;   // the distance the window page stays pinned
     if (total <= 0) return;
     var p = clamp(-r.top / total, 0, 1);
     var fade = clamp((p - 0.1) / 0.28, 0, 1);
@@ -310,6 +311,7 @@
     var scale = 1 + z * z * z * (zoomMax - 1);
     scene.style.transform = 'scale(' + scale.toFixed(3) + ')';
     winFades.forEach(function (n) { n.style.opacity = (1 - fade).toFixed(3); });
+    if (winGrain) winGrain.style.opacity = (1 - z).toFixed(3);
     placePaper();
     var dark = scale > 3;
     if (dark !== winDark) { winDark = dark; navTone(); }

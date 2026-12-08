@@ -19,22 +19,32 @@ window.WEDDING_CONFIG = {
   // 4. FAQ. An answer left empty ('') is hidden from the site.
   faq: [
     {
-      q: 'When and where is it?',
-      a: 'Saturday 12 December 2026, at <a href="https://maps.app.goo.gl/QR3jEvu3361RN4HB8">Jumeirah Gulf of Bahrain</a> in the Ulfa & Wafaa Ballroom. Doors open at 8:00 PM.'
-    },
-    {
-      q: 'When should the gentlemen arrive?',
-      a: 'At 10:30 PM. The evening starts with the ladies at 8:00 PM, and everyone is together from 10:30.'
+      q: 'Where are we celebrating?',
+      a: 'Saturday, 12 December 2026, at <a href="https://maps.app.goo.gl/QR3jEvu3361RN4HB8">Jumeirah Gulf of Bahrain</a>, Ulfa & Wafaa Ballroom.<br>Doors open at 8:00 PM for the ladies, with the gentlemen joining us at 10:30 PM.'
     },
     {
       q: 'What do I need at the door?',
-      a: 'Your pass: the QR code we email you after you RSVP. On your phone is perfect, and a screenshot works too.'
+      a: 'Your QR pass is your golden ticket! It’ll land in your inbox once you RSVP. Keep it handy on your phone, a screenshot works too.'
     },
     {
       q: 'Can I take photos?',
-      a: 'Please capture EVERYTHING. The sweet moments, the funny ones, and even the questionable dance moves. There’s a QR code on your table for sharing them with us.'
+      a: 'Please capture EVERYTHING! The sweet moments, the funny ones, and especially those questionable dance moves. There’s a QR code on your table to share them all with us!'
     },
-    { q: 'What should I wear?', a: 'Be elegant, dress in a way that makes your inner child happy' },
-    { q: 'Can I bring someone?', a: 'The invitation is for you only. If you would like to bring a guest, please check with us first. NO KIDS ALLOWED, they will not be allowed to enter from the gate.' }
+    {
+      q: 'What should I wear?',
+      a: 'Something elegant, with a little personality. Dress up, have fun, and make your inner child proud! ♡'
+    },
+    { 
+      q: 'Can I bring someone?', 
+      a: 'Your invitation is reserved for the number of guests specified. Please check with us before bringing anyone extra.<br>A little reminder, strictly NO KIDS or maids. Entry will be restricted accordingly.' 
+    },
+    { 
+      q: 'What about gifts?', 
+      a: 'Having you celebrate with us is what matters most! If you’d still like to give us something, feel free to reach out privately and we’ll share the details. Just no boxed gifts, please! ♡' 
+    },
+    { 
+      q: 'What if my QR pass doesn’t arrive?', 
+      a: 'Check your spam folder first! Still nothing? Reach out to us and we’ll sort it out.' 
+    }
   ]
 };
